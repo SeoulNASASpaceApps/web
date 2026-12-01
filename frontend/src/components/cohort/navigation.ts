@@ -11,6 +11,14 @@ export const pageNavigation = [
   { slug: "mentors", label: { ko: "멘토", en: "Mentors" } },
 ] as const;
 
+export const hallNavigation = [
+  { section: "podium", slug: "hall-of-fame", label: { ko: "1–3위", en: "Top Three" } },
+  { section: "honorable-mentions", slug: "hall-of-fame/honorable-mentions", label: { ko: "우수상", en: "Honorable Mentions" } },
+  { section: "recognitions", slug: "hall-of-fame/recognitions", label: { ko: "부문별 수상", en: "Category Awards" } },
+] as const;
+
+export type HallSection = (typeof hallNavigation)[number]["section"];
+
 export function cohortPath(year: number, locale: Locale, slug = "") {
   return `/${year}/${locale}/${slug ? `${slug}/` : ""}`;
 }

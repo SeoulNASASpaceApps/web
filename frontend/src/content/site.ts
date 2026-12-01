@@ -1,5 +1,4 @@
 import type {
-  Award,
   BannerSlot,
   Cohort,
   CohortYear,
@@ -133,9 +132,8 @@ export const visualAssetSpecs: VisualAssetSpec[] = [
   })),
 ];
 
-// Phase 1 intentionally keeps unconfirmed 2026 content unpublished.
 export const projects: Project[] = [];
-export const awards: Award[] = [];
+export { awards } from "./awards";
 export const people: Person[] = [];
 export const personRoles: PersonRole[] = [];
 export const organizations: Organization[] = [

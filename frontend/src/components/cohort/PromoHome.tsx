@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { awardSummary } from "@/content/awards";
 import { collaboratorCopy, collaboratorOverview } from "@/content/collaborators";
 import { promoContent } from "@/content/promo";
 import { getBulletins } from "@/data/content";
@@ -39,32 +41,21 @@ export default function PromoHome({ locale }: { locale: Locale }) {
         <div className="reading-progress" aria-hidden="true" />
       </nav>
       <main className="promo-main" id="promo-main">
-        <section className="celebration-notice section-wrap" aria-labelledby="celebration-title">
-          <p className="celebration-kicker">{promoContent.celebration.kicker[locale]}</p>
-          <div className="celebration-grid">
-            <div>
-              <h2 id="celebration-title">{promoContent.celebration.title[locale]}</h2>
-              <p className="celebration-description">{promoContent.celebration.description[locale]}</p>
-              <p className="celebration-program">{promoContent.celebration.program[locale]}</p>
-            </div>
-            <div className="celebration-details">
-              <p className="celebration-time">{promoContent.celebration.time[locale]}</p>
-              <p className="celebration-place"><time dateTime="2026-11-29T14:00:00+09:00">{promoContent.celebration.date[locale]}</time><br />{promoContent.celebration.venue}</p>
-            </div>
+        <section className="award-banner section-wrap" aria-labelledby="award-banner-title">
+          <div className="award-banner__photo">
+            <Image src="/images/2026/hero/2026-event-01-earth-data.webp" alt="" fill priority sizes="(max-width: 700px) 100vw, 55vw" />
           </div>
-          <div className="celebration-footer">
-            <p className="celebration-email">{promoContent.celebration.email[locale]}</p>
-            <Link className="celebration-link" href={cohortPath(2026, locale, `bulletin/${promoContent.celebration.slug}`)}>
-              {promoContent.celebration.link[locale]} <span aria-hidden="true">→</span>
+          <div className="award-banner__copy">
+            <h2 id="award-banner-title">
+              <span>{promoContent.awardBanner.event[locale]}</span>{" "}
+              {promoContent.awardBanner.title[locale]}
+            </h2>
+            <p>{awardSummary[locale]}</p>
+            <Link className="award-banner__link" href={cohortPath(2026, locale, "hall-of-fame")}>
+              {promoContent.awardBanner.link[locale]} <span aria-hidden="true">→</span>
             </Link>
           </div>
         </section>
-        <aside className="event-notice judging-notice section-wrap" aria-labelledby="event-notice-title">
-          <div className="judging-status"><span className="judging-dot" aria-hidden="true" />{promoContent.notice.status[locale]}</div>
-          <h2 id="event-notice-title">{promoContent.notice.title[locale]}</h2>
-          <p>{promoContent.notice.encouragement[locale]}<br />{promoContent.notice.description[locale]}</p>
-          <p className="judging-closing">{promoContent.notice.closing[locale]}</p>
-        </aside>
         <PromoHero locale={locale} />
         <PromoInvitation locale={locale} />
         <PromoChallenges locale={locale} />

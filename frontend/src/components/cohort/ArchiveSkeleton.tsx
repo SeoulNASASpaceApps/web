@@ -9,10 +9,6 @@ const pageCopy = {
     ko: ["BULLETIN", "공지", "2026 Seoul Local Event의 공식 안내를 연도별로 관리합니다."],
     en: ["BULLETIN", "Bulletin", "Official updates for the 2026 Seoul Local Event will be organized here."],
   },
-  "hall-of-fame": {
-    ko: ["HALL OF FAME", "명예의 전당", "Seoul Local Event의 수상 기록을 프로젝트와 연결해 축적합니다."],
-    en: ["HALL OF FAME", "Hall of Fame", "Seoul award records will be connected to their projects and cohorts."],
-  },
   projects: {
     ko: ["PROJECT ARCHIVE", "프로젝트", "공개가 승인된 참가 프로젝트를 cohort별로 축적합니다."],
     en: ["PROJECT ARCHIVE", "Projects", "Published participant projects will be archived by cohort."],
@@ -57,10 +53,6 @@ export default function ArchiveSkeleton({ slug, locale }: { slug: ArchiveSlug; l
     bulletin: {
       ko: { title: "Coming Soon", description: undefined },
       en: { title: "Updates Coming Soon", description: undefined },
-    },
-    "hall-of-fame": {
-      ko: { title: "Coming Soon", description: "2026 수상 결과는 행사 종료 후 공개됩니다." },
-      en: { title: "Coming Soon", description: "2026 results will be announced after the event." },
     },
     projects: {
       ko: { title: "Coming Soon", description: "2026 프로젝트는 해커톤 이후 공개됩니다." },

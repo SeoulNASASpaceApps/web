@@ -29,13 +29,21 @@ const routes = [
 
 for (const locale of ["ko", "en"]) {
   routes.push(`2026/${locale}/index.html`);
-  for (const page of ["bulletin", "hall-of-fame", "projects", "judges", "partners", "team", "mentors"]) {
+  for (const page of ["bulletin", "hall-of-fame", "hall-of-fame/honorable-mentions", "hall-of-fame/recognitions", "projects", "judges", "partners", "team", "mentors"]) {
     routes.push(`2026/${locale}/${page}/index.html`);
   }
 }
 
 for (const route of routes) {
   assert.ok(fs.existsSync(path.join("out", route)), `Missing static route: ${route}`);
+}
+
+for (const locale of ["ko", "en"]) {
+  for (const [suffix, expectedCount] of [["", 3], ["honorable-mentions/", 5], ["recognitions/", 12]]) {
+    const route = `2026/${locale}/hall-of-fame/${suffix}`;
+    const html = fs.readFileSync(path.join("out", route, "index.html"), "utf8");
+    assert.equal((html.match(/<a\b[^>]*\bdata-resource="project"/g) ?? []).length, expectedCount, route);
+  }
 }
 
 const reviewFiles = ["review/index.html", "review/preview.js", "review/review-store.js"];
