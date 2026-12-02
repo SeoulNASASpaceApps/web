@@ -28,12 +28,12 @@ const demoLabels: Record<DemoFormat, LocalizedText> = {
 const recognitionCount = recognitions.reduce((n, group) => n + group.recipients.length, 0);
 const introductions = {
   podium: {
-    ko: "같은 하늘을 다시 보고, 지구의 변화를 듣고, 달에 내릴 곳을 고릅니다. 서울에서 1–3위를 차지한 세 팀의 프로젝트입니다.",
-    en: "Watch the sky change, listen to Earth data and compare landing sites on the Moon. Meet Seoul’s three highest-ranked projects.",
+    ko: "같은 하늘을 다시 보고, 지구의 변화를 듣고, 달에 내릴 곳을 고릅니다. 서울에서 1–3위를 차지한 세 팀의 프로젝트입니다. (글로벌 심사 추천작)",
+    en: "Watch the sky change, listen to Earth data and compare landing sites on the Moon. Meet Seoul’s three highest-ranked projects. (Nominated for Global Judging)",
   },
   "honorable-mentions": {
-    ko: `서울 우수상을 받은 ${honorableMentions.recipients.length}팀입니다. 모두 글로벌 심사에 추천했습니다.`,
-    en: `These ${honorableMentions.recipients.length} teams received honorable mentions in Seoul. All were nominated for global judging.`,
+    ko: `서울 우수상을 받은 ${honorableMentions.recipients.length}팀입니다. 달의 빛을 따라가고, 화성에 길을 그리며, 궤도 위의 사람과 지구의 숲을 살핍니다. (글로벌 심사 추천작)`,
+    en: `These ${honorableMentions.recipients.length} teams received honorable mentions in Seoul. They follow the light on the Moon, chart routes across Mars, and look out for people in orbit and forests on Earth. (Nominated for Global Judging)`,
   },
   recognitions: {
     ko: `서울에서 ${recognitions.length}개 부문으로 선정한 ${recognitionCount}팀입니다. 각 상의 선정 기준과 팀이 제출한 프로젝트를 살펴보세요.`,

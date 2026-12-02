@@ -36,7 +36,7 @@ export const promoContent = {
   awardBanner: {
     event: { ko: "2026 NASA Space Apps", en: "2026 NASA Space Apps Seoul" },
     title: { ko: "서울 수상팀을 소개합니다", en: "Meet the award winners" },
-    link: { ko: "수상작 전체 보기", en: "See all winning projects" },
+    link: { ko: "“명예의 전당” 수상작 전체 보기", en: "Hall of Fame · View all winners" },
   },
   links: {
     nasaSeoul: nasaSeoulUrl,
