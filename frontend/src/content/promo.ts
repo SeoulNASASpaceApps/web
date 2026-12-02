@@ -33,27 +33,10 @@ const nasaSeoulUrl = "https://www.spaceappschallenge.org/2026/local-events/seoul
 const officialChallengesUrl = "https://www.spaceappschallenge.org/2026/challenges/";
 
 export const promoContent = {
-  celebration: {
-    kicker: { ko: "NASA SPACE APPS SEOUL 2026 · 완주 축하 행사", en: "NASA SPACE APPS SEOUL 2026 · COMPLETION CELEBRATION" },
-    title: { ko: "11월 29일, AWS에서 만나요", en: "Join us at AWS on November 29" },
-    description: {
-      ko: "완주한 우리 모두를 축하하며,\n함께 완성한 프로젝트와 도전의 이야기를 나눕니다.",
-      en: "Celebrate everyone who completed the hackathon,\nand share the projects and stories we created together.",
-    },
-    program: { ko: "완주 프로젝트 소개 · 서울 로컬 시상식 · 네트워킹", en: "Completed project showcase · Seoul Local Awards · Networking" },
-    time: { ko: "11.29 (일) 오후 2–5시", en: "Nov 29 (Sun) · 2–5 PM KST" },
-    date: { ko: "2026년 11월 29일", en: "November 29, 2026" },
-    venue: "AWS Korea",
-    email: { ko: "상세 장소와 참석 방법은 이메일로 안내드립니다.", en: "The exact venue location and attendance details will be sent by email." },
-    link: { ko: "행사 상세 안내 보기", en: "View event details" },
-    slug: "completion-celebration",
-  },
-  notice: {
-    status: { ko: "SEOUL · 심사 진행 중", en: "SEOUL · JUDGING IN PROGRESS" },
-    title: { ko: "서울 프로젝트는 지금 심사 중 🔎", en: "Seoul projects are being judged 🔎" },
-    encouragement: { ko: "아이디어를 프로젝트로 완성한 여러분, 정말 수고 많았어요! 👏", en: "You turned your ideas into projects—well done, everyone! 👏" },
-    description: { ko: "이틀 동안 함께 고민하고 도전한 여러분의 완주를 축하합니다.", en: "Congratulations on completing two days of collaboration and discovery." },
-    closing: { ko: "11월 29일, 서로의 프로젝트와 이야기를 만나며 함께 축하해요.", en: "Let’s celebrate together and discover one another’s projects and stories on November 29." },
+  awardBanner: {
+    event: { ko: "2026 NASA Space Apps", en: "2026 NASA Space Apps Seoul" },
+    title: { ko: "서울 수상팀을 소개합니다", en: "Meet the award winners" },
+    link: { ko: "“명예의 전당” 수상작 전체 보기", en: "Hall of Fame · View all winners" },
   },
   links: {
     nasaSeoul: nasaSeoulUrl,

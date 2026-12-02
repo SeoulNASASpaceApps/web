@@ -29,13 +29,32 @@ const routes = [
 
 for (const locale of ["ko", "en"]) {
   routes.push(`2026/${locale}/index.html`);
-  for (const page of ["bulletin", "hall-of-fame", "projects", "judges", "partners", "team", "mentors"]) {
+  for (const page of ["bulletin", "hall-of-fame", "hall-of-fame/honorable-mentions", "hall-of-fame/recognitions", "projects", "judges", "partners", "team", "mentors"]) {
     routes.push(`2026/${locale}/${page}/index.html`);
   }
 }
 
 for (const route of routes) {
   assert.ok(fs.existsSync(path.join("out", route)), `Missing static route: ${route}`);
+}
+
+for (const locale of ["ko", "en"]) {
+  for (const [suffix, expectedCount] of [["", 3], ["honorable-mentions/", 5], ["recognitions/", 12]]) {
+    const route = `2026/${locale}/hall-of-fame/${suffix}`;
+    const html = fs.readFileSync(path.join("out", route, "index.html"), "utf8");
+    const withheld = html.includes('class="gallery-publication-note"');
+    const resources = html.match(/<(?:a|span)\b[^>]*\bdata-resource="[^"]+"[^>]*>/g) ?? [];
+    const projectTag = withheld ? "<span " : "<a ";
+    const projects = resources.filter((tag) => tag.startsWith(projectTag) && tag.includes('data-resource="project"'));
+    assert.equal(projects.length, expectedCount, route);
+
+    if (withheld) {
+      assert.ok(resources.every((tag) =>
+        tag.startsWith("<span ") && tag.includes('aria-disabled="true"') && !/\b(?:href|tabindex)=/.test(tag)
+      ), `Withheld award resources must be inert: ${route}`);
+      assert.doesNotMatch(html, /<a\b[^>]*\bclass="gallery-title-link"/, route);
+    }
+  }
 }
 
 const reviewFiles = ["review/index.html", "review/preview.js", "review/review-store.js"];

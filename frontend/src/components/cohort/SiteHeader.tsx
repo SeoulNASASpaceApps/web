@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { cohorts, mySpaceLink } from "@/content/site";
 import type { Locale } from "@/domain/content";
-import { cohortPath, pageNavigation } from "./navigation";
+import HallMenu from "./HallMenu";
+import { cohortPath, hallNavigation, pageNavigation } from "./navigation";
 
 interface SiteHeaderProps {
   year: 2026;
@@ -12,6 +13,7 @@ interface SiteHeaderProps {
 
 export default function SiteHeader({ year, locale, activeSlug = "" }: SiteHeaderProps) {
   const otherLocale: Locale = locale === "ko" ? "en" : "ko";
+  const languagePath = cohortPath(year, otherLocale, hallNavigation.some((item) => item.slug === activeSlug) ? activeSlug : "");
 
   return (
     <header className="cohort-header">
@@ -22,7 +24,9 @@ export default function SiteHeader({ year, locale, activeSlug = "" }: SiteHeader
         </Link>
 
         <nav className="cohort-nav" aria-label={locale === "ko" ? "주요 메뉴" : "Primary navigation"}>
-          {pageNavigation.map((item) => (
+          {pageNavigation.map((item) => item.slug === "hall-of-fame" ? (
+            <HallMenu key={item.slug} locale={locale} activeSlug={activeSlug} />
+          ) : (
             <Link
               key={item.slug}
               href={cohortPath(year, locale, item.slug)}
@@ -52,7 +56,7 @@ export default function SiteHeader({ year, locale, activeSlug = "" }: SiteHeader
           <a className="my-space-link" href={mySpaceLink.url}>
             {mySpaceLink.label}
           </a>
-          <Link className="language-link" href={cohortPath(year, otherLocale)} lang={otherLocale}>
+          <Link className="language-link" href={languagePath} lang={otherLocale}>
             {otherLocale.toUpperCase()}
           </Link>
         </div>
@@ -60,7 +64,9 @@ export default function SiteHeader({ year, locale, activeSlug = "" }: SiteHeader
         <details className="mobile-navigation">
           <summary aria-label={locale === "ko" ? "메뉴 열기" : "Open menu"}>☰</summary>
           <nav aria-label={locale === "ko" ? "모바일 메뉴" : "Mobile navigation"}>
-            {pageNavigation.map((item) => (
+            {pageNavigation.map((item) => item.slug === "hall-of-fame" ? (
+              <HallMenu key={item.slug} locale={locale} activeSlug={activeSlug} />
+            ) : (
               <Link key={item.slug} href={cohortPath(year, locale, item.slug)}>
                 {item.label[locale]}
               </Link>
@@ -69,7 +75,7 @@ export default function SiteHeader({ year, locale, activeSlug = "" }: SiteHeader
               <a className="my-space-link" href={mySpaceLink.url}>
                 {mySpaceLink.label}
               </a>
-              <Link href={cohortPath(year, otherLocale)}>{otherLocale.toUpperCase()}</Link>
+              <Link href={languagePath} lang={otherLocale}>{otherLocale.toUpperCase()}</Link>
               {cohorts.map((cohort) => (
                 <Link key={cohort.year} href={cohort.publicMainPath[locale]}>{cohort.year}</Link>
               ))}
