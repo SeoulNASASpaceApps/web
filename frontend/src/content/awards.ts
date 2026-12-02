@@ -40,6 +40,9 @@ export function submissionUrl(slug: string) {
   return `https://www.spaceappschallenge.org/2026/find-a-team/${slug}/?tab=project`;
 }
 
+// Enable after confirming that the award resources can be shared.
+export const awardResourcesPublished = false;
+
 export const podium: RankedAward[] = [
   {
     id: "first-place", title: { ko: "1위", en: "1st Place" },
@@ -272,6 +275,6 @@ export const awards: Award[] = groups.flatMap(({ id, title, recipients }) =>
 const recipients = groups.flatMap((group) => group.recipients);
 const nominated = recipients.filter((recipient) => recipient.nominated).length;
 export const awardSummary = {
-  ko: `서울에서 ${recipients.length}팀이 수상했습니다. 이 가운데 ${nominated}팀을 글로벌 심사에 추천했습니다.`,
-  en: `${recipients.length} teams won awards in Seoul. Of these, ${nominated} were nominated for global judging.`,
+  ko: `${recipients.length}팀 수상 · 글로벌 심사 추천 ${nominated}팀(1–3위·우수상)`,
+  en: `${recipients.length} award-winning teams · ${nominated} nominated for Global Judging (Top Three and Honorable Mentions)`,
 };

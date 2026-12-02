@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import {
-  honorableMentions, podium, recognitions, seoulDashboard, submissionUrl,
+  awardResourcesPublished, honorableMentions, podium, recognitions, seoulDashboard, submissionUrl,
   type AwardRecipient, type DemoFormat,
 } from "@/content/awards";
 import type { Locale, LocalizedText } from "@/domain/content";
@@ -11,6 +11,10 @@ import SiteHeader from "./SiteHeader";
 import { cohortPath, hallNavigation, type HallSection } from "./navigation";
 
 const teamPageLabel: LocalizedText = { ko: "공식 팀 페이지", en: "Official team page" };
+const resourcePublicationNote: LocalizedText = {
+  ko: "글로벌 심사 기간에는 프로젝트 사이트, 데모·발표 자료, GitHub 및 공식 팀 페이지 링크를 열 수 없습니다. 각 자료의 공개 여부를 확인한 뒤 링크를 안내하겠습니다.",
+  en: "Project sites, demos, presentation files, GitHub repositories, and official team pages are unavailable here during Global Judging. We’ll confirm which resources can be shared before enabling links.",
+};
 
 const headings = {
   podium: { ko: "1–3위 수상작", en: "Top Three Projects" },
@@ -46,6 +50,10 @@ export function galleryMetadata(section: HallSection, locale: Locale) {
 }
 
 function Resource({ href, kind, locale, children }: { href: string; kind: string; locale: Locale; children: ReactNode }) {
+  if (!awardResourcesPublished) {
+    return <span className="gallery-resource-withheld" data-resource={kind} role="link" aria-disabled="true">{children}</span>;
+  }
+
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" data-resource={kind}>
       {children}<span aria-hidden="true"> ↗</span>
@@ -79,6 +87,8 @@ function OrbitMedal({ awardId }: { awardId: string }) {
 }
 
 function ProjectTitle({ entry, locale, children }: { entry: AwardRecipient; locale: Locale; children?: ReactNode }) {
+  if (!awardResourcesPublished) return <>{children ?? entry.project}</>;
+
   return (
     <a className="gallery-title-link" href={submissionUrl(entry.slug)} target="_blank" rel="noopener noreferrer"
       aria-label={`${entry.project} · ${teamPageLabel[locale]} (${locale === "ko" ? "새 창" : "opens in a new tab"})`}>
@@ -189,6 +199,7 @@ export default function AwardGallery({ section, locale }: { section: HallSection
           </div>
           <p className="gallery-intro__note">{introductions[section][locale]}</p>
         </header>
+        {!awardResourcesPublished && <p className="gallery-publication-note">{resourcePublicationNote[locale]}</p>}
         {section === "podium" ? <Podium locale={locale} /> : section === "honorable-mentions" ? <Honors locale={locale} /> : <Recognitions locale={locale} />}
         <aside className="gallery-source">
           <p>{ko ? `서울 등록 ${seoulDashboard.registered}팀 · 최종 제출 ${seoulDashboard.submitted}팀` : `Seoul: ${seoulDashboard.registered} teams registered · ${seoulDashboard.submitted} submitted`} <time dateTime={seoulDashboard.date}>({seoulDashboard.date})</time></p>

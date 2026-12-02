@@ -42,7 +42,18 @@ for (const locale of ["ko", "en"]) {
   for (const [suffix, expectedCount] of [["", 3], ["honorable-mentions/", 5], ["recognitions/", 12]]) {
     const route = `2026/${locale}/hall-of-fame/${suffix}`;
     const html = fs.readFileSync(path.join("out", route, "index.html"), "utf8");
-    assert.equal((html.match(/<a\b[^>]*\bdata-resource="project"/g) ?? []).length, expectedCount, route);
+    const withheld = html.includes('class="gallery-publication-note"');
+    const resources = html.match(/<(?:a|span)\b[^>]*\bdata-resource="[^"]+"[^>]*>/g) ?? [];
+    const projectTag = withheld ? "<span " : "<a ";
+    const projects = resources.filter((tag) => tag.startsWith(projectTag) && tag.includes('data-resource="project"'));
+    assert.equal(projects.length, expectedCount, route);
+
+    if (withheld) {
+      assert.ok(resources.every((tag) =>
+        tag.startsWith("<span ") && tag.includes('aria-disabled="true"') && !/\b(?:href|tabindex)=/.test(tag)
+      ), `Withheld award resources must be inert: ${route}`);
+      assert.doesNotMatch(html, /<a\b[^>]*\bclass="gallery-title-link"/, route);
+    }
   }
 }
 
