@@ -10,7 +10,7 @@ import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 import { cohortPath, hallNavigation, type HallSection } from "./navigation";
 
-const teamPageLabel: LocalizedText = { ko: "NASA 공식 팀 페이지", en: "NASA Space Apps team page" };
+const teamPageLabel: LocalizedText = { ko: "공식 팀 페이지", en: "Official team page" };
 
 const headings = {
   podium: { ko: "1–3위 수상작", en: "Top Three Projects" },
