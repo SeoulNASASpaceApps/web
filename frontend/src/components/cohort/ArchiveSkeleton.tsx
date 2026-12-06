@@ -1,6 +1,7 @@
+import { collaboratorCopy } from "@/content/collaborators";
 import EmptyState from "./EmptyState";
-import CollaboratorsContent, { collaboratorCopy } from "./CollaboratorsContent";
 import CohortPage from "./CohortPage";
+import CollaboratorOverview from "./CollaboratorOverview";
 import TeamProfiles from "./TeamProfiles";
 import type { Locale } from "@/domain/content";
 
@@ -75,7 +76,7 @@ export default function ArchiveSkeleton({ slug, locale }: { slug: ArchiveSlug; l
       introContent={slug === "team" ? <TeamEditorial locale={locale} /> : undefined}
     >
       {slug === "partners" ? (
-        <CollaboratorsContent locale={locale} />
+        <CollaboratorOverview locale={locale} />
       ) : slug === "team" ? (
         <TeamProfiles locale={locale} />
       ) : (
