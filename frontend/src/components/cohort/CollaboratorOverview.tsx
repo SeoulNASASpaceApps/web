@@ -19,7 +19,7 @@ function CollaboratorCard({
 }) {
   const { id, name, label, logo, summary, website } = collaborator;
   const hasCourses = id === "modulabs";
-  const profileLocales: Locale[] = locale === "ko" ? ["ko", "en"] : ["en", "ko"];
+  const profileLocales: Locale[] = locale === "ko" ? ["ko", "en"] : ["en"];
   const dialogId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -84,7 +84,7 @@ function CollaboratorCard({
               <div className="collaborator-profile">
                 {profileLocales.map((language) => (
                   <section className="collaborator-profile__language" key={language} lang={language}>
-                    <h3>{languageNames[language]}</h3>
+                    {locale === "ko" && <h3>{languageNames[language]}</h3>}
                     <p>{summary[language]}</p>
                   </section>
                 ))}
