@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { awardSummary } from "@/content/awards";
-import { collaboratorCopy, collaboratorOverview } from "@/content/collaborators";
+import { collaboratorCopy } from "@/content/collaborators";
 import { promoContent } from "@/content/promo";
 import { getBulletins } from "@/data/content";
 import type { Locale } from "@/domain/content";
 import BulletinCard from "./BulletinCard";
+import CollaboratorOverview from "./CollaboratorOverview";
 import EmptyState from "./EmptyState";
 import PromoInteractions from "./PromoInteractions";
 import SiteFooter from "./SiteFooter";
@@ -25,7 +26,6 @@ import {
 
 export default function PromoHome({ locale }: { locale: Locale }) {
   const bulletins = getBulletins(2026).slice(0, 3);
-  const collaborators = collaboratorOverview.filter((item) => !item.placeholder);
   const ui = promoContent.ui;
 
   return (
@@ -84,17 +84,7 @@ export default function PromoHome({ locale }: { locale: Locale }) {
               <p className="section-label">{ui.collaboratorKicker[locale]}</p>
               <h2>{collaboratorCopy.title[locale]}</h2>
               <p>{collaboratorCopy.description[locale]}</p>
-              <ul className="collaborator-overview promo-collaborator-list" aria-label={collaboratorCopy.title[locale]}>
-                {collaborators.map((item) => (
-                  <li className="collaborator-overview__item" key={item.id}>
-                    <strong>{item.name[locale]}</strong>
-                    <span>
-                      {item.label[locale]}
-                      {item.id === "modulabs" ? " · Welcome Benefit" : ""}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <CollaboratorOverview locale={locale} showWelcomeBenefit />
               <Link className="text-link promo-collaborator-link" href={cohortPath(2026, locale, "partners")}>{ui.collaboratorLink[locale]} <span aria-hidden="true">→</span></Link>
             </div>
           </section>

@@ -318,6 +318,6 @@ export const promoContent = {
     latestTitle: { ko: "최근 공지", en: "Latest bulletin" },
     viewAll: { ko: "전체 보기", en: "View all" },
     collaboratorKicker: { ko: "LOCAL COLLABORATORS", en: "LOCAL COLLABORATORS" },
-    collaboratorLink: { ko: "협력 내용과 학습 혜택 보기", en: "Explore collaboration and learning benefits" },
+    collaboratorLink: { ko: "협력기관 페이지 보기", en: "View all collaborators" },
   },
 } as const;
