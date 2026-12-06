@@ -6,6 +6,8 @@ import { collaboratorCopy, collaboratorOverview } from "@/content/collaborators"
 import type { Locale } from "@/domain/content";
 import ModulabsCourses from "./ModulabsCourses";
 
+const languageNames = { ko: "한국어", en: "English" };
+
 function CollaboratorCard({
   collaborator,
   locale,
@@ -17,6 +19,7 @@ function CollaboratorCard({
 }) {
   const { id, name, label, logo, summary, website } = collaborator;
   const hasCourses = id === "modulabs";
+  const profileLocales: Locale[] = locale === "ko" ? ["ko", "en"] : ["en", "ko"];
   const dialogId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -78,7 +81,14 @@ function CollaboratorCard({
               <Image className="collaborator-dialog__logo" {...logo} alt="" />
               <p className="section-label">{label[locale]}</p>
               <h2 id={`${dialogId}-title`}>{name[locale]}</h2>
-              <p>{summary[locale]}</p>
+              <div className="collaborator-profile">
+                {profileLocales.map((language) => (
+                  <section className="collaborator-profile__language" key={language} lang={language}>
+                    <h3>{languageNames[language]}</h3>
+                    <p>{summary[language]}</p>
+                  </section>
+                ))}
+              </div>
               <a className="text-link" href={website[locale]} target="_blank" rel="noopener noreferrer">
                 {collaboratorCopy.website[locale]}
               </a>
